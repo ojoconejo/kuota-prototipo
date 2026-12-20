@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env*.local
+.DS_Store
+
+# Documentos de trabajo: no se publican
+PAUTAS.md
+Kuota pautas*.md
+design.md

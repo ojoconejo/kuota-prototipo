@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+/* Tokens de design.md. Se borran los valores de fábrica de Tailwind para que
+   un color, tamaño, radio o sombra fuera del sistema no genere ninguna clase. */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-kuota-navy: #14213d;
+  --color-mist-white: #f6fffe;
+  --color-pure-white: #ffffff;
+  --color-aqua: #2fc4b6;
+  --color-aqua-hover: #26b3a6;
+  --color-aqua-active: #28a29a;
+  --color-aqua-deep: #1e7d77;
+  --color-aqua-mist: #eefaf9;
+  --color-signal-yellow: #ffb704;
+  --color-slate: #4a5468;
+  --color-ash: #5b6478;
+  --color-pebble: #d5e5e3;
+  --color-field: #8a93a6;
+  --color-navy-tint: #ecedef;
+  --color-navy-tint-border: #d5d7dc;
+  --color-disabled-bg: #f0f3f3;
+
+  --color-success: #157347;
+  --color-success-bg: #eaf7ef;
+  --color-success-border: #9fd8b6;
+  --color-info: #1b6669;
+  --color-info-bg: #eefaf9;
+  --color-info-border: #b4eae5;
+  --color-warning: #786119;
+  --color-warning-bg: #fff9eb;
+  --color-warning-border: #ffd468;
+  --color-error: #b42318;
+  --color-error-bg: #fdeeec;
+  --color-error-border: #f3b5ae;
+
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 1.5;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.57;
+  --text-body-sm--letter-spacing: -0.07px;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-subheading: 18px;
+  --text-subheading--line-height: 1.33;
+  --text-subheading--letter-spacing: -0.18px;
+  --text-heading-sm: 24px;
+  --text-heading-sm--line-height: 1.2;
+  --text-heading-sm--letter-spacing: -0.24px;
+  --text-heading: 32px;
+  --text-heading--line-height: 1.19;
+  --text-heading-lg: 40px;
+  --text-heading-lg--line-height: 1.2;
+  --text-heading-lg--letter-spacing: -0.4px;
+  --text-display: 53px;
+  --text-display--line-height: 1.17;
+  --text-display--letter-spacing: -1.2px;
+  --text-display-xl: 89px;
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -2px;
+  --text-amount: 64px;
+  --text-amount--line-height: 1;
+  --text-amount--letter-spacing: -1.5px;
+
+  /* Unidad de 1px: p-24 son 24px, igual que los tokens --spacing-N de design.md. */
+  --spacing: 1px;
+
+  --radius-checkbox: 6px;
+  --radius-xl: 12px;
+  --radius-2xl: 20px;
+  --radius-2xl-2: 22.5px;
+  --radius-full: 9999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+:root {
+  --overlay-hero: linear-gradient(180deg, rgba(20, 33, 61, 0.35) 0%, rgba(20, 33, 61, 0.75) 100%);
+  --scrim-modal: rgba(20, 33, 61, 0.6);
+}
+
+/* Tamaños de móvil de la escala tipográfica (tabla Type Scale). */
+@media (width < 768px) {
+  :root {
+    --text-heading: 28px;
+    --text-heading-lg: 32px;
+    --text-display: 40px;
+    --text-display-xl: 48px;
+    --text-amount: 40px;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-mist-white);
+    color: var(--color-kuota-navy);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-aqua-deep);
+    outline-offset: 2px;
+  }
+
+  /* Reciben el foco por código al cambiar de pantalla; no son controles. */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 120ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 120ms !important;
+      transition-property: opacity, color, background-color, border-color !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

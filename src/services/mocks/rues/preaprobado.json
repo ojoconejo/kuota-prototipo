@@ -1,0 +1,18 @@
+{
+  "numero_identificacion": "900111111",
+  "digito_verificacion": "0",
+  "razon_social": "DISTRIBUIDORA LA MONTAÑA S.A.S.",
+  "camara_comercio": "MEDELLIN PARA ANTIOQUIA",
+  "organizacion_juridica": "SOCIEDAD POR ACCIONES SIMPLIFICADA",
+  "codigo_categoria_matricula": "01",
+  "matricula": "21-111111-12",
+  "estado_matricula": "ACTIVA",
+  "fecha_matricula": "20200214",
+  "ultimo_ano_renovado": "2026",
+  "cod_ciiu_act_econ_pri": "4669",
+  "num_identificacion_representante_legal": "43000111",
+  "representante_legal": "LUISA FERNANDA RESTREPO",
+  "mock_municipio": "05001",
+  "mock_cambios_registro_ultimos_90_dias": [],
+  "mock_limite_facultades": null
+}

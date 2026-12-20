@@ -1,0 +1,18 @@
+{
+  "numero_identificacion": "900333333",
+  "digito_verificacion": "1",
+  "razon_social": "AGROINSUMOS DEL ORIENTE S.A.S.",
+  "camara_comercio": "ORIENTE ANTIOQUEÑO",
+  "organizacion_juridica": "SOCIEDAD POR ACCIONES SIMPLIFICADA",
+  "codigo_categoria_matricula": "01",
+  "matricula": "21-333333-12",
+  "estado_matricula": "ACTIVA",
+  "fecha_matricula": "20170522",
+  "ultimo_ano_renovado": "2026",
+  "cod_ciiu_act_econ_pri": "4620",
+  "num_identificacion_representante_legal": "39000333",
+  "representante_legal": "MARTA CECILIA OSPINA",
+  "mock_municipio": "05615",
+  "mock_cambios_registro_ultimos_90_dias": [],
+  "mock_limite_facultades": null
+}

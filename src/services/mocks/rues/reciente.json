@@ -1,0 +1,19 @@
+{
+  "numero_identificacion": "900666666",
+  "digito_verificacion": "8",
+  "razon_social": "ESTUDIO CREATIVO NUBE S.A.S.",
+  "camara_comercio": "MEDELLIN PARA ANTIOQUIA",
+  "organizacion_juridica": "SOCIEDAD POR ACCIONES SIMPLIFICADA",
+  "codigo_categoria_matricula": "01",
+  "matricula": "21-666666-12",
+  "estado_matricula": "ACTIVA",
+  "fecha_matricula": "20260420",
+  "ultimo_ano_renovado": "2026",
+  "cod_ciiu_act_econ_pri": "7410",
+  "num_identificacion_representante_legal": "10000666",
+  "representante_legal": "VALENTINA ARANGO",
+  "mock_municipio": "05001",
+  "mock_cambios_registro_ultimos_90_dias": [],
+  "mock_limite_facultades": null,
+  "mock_meses_matricula": 8
+}

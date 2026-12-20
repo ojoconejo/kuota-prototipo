@@ -12,7 +12,12 @@ interface PageShellProps {
 }
 
 /** Encabezado, contenido y pie. Al cambiar de pantalla sube al inicio y lleva el foco al título. */
-export function PageShell({ titulo, className = 'max-w-1200', encabezado, children }: PageShellProps) {
+export function PageShell({
+  titulo,
+  className = 'max-w-1200',
+  encabezado,
+  children,
+}: PageShellProps) {
   const tituloRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {

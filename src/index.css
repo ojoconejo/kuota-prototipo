@@ -81,6 +81,33 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
+  --animate-crecer: crecer 600ms var(--ease-out) backwards;
+  --animate-entrar: entrar 320ms var(--ease-out) backwards;
+  --animate-caer: caer 1800ms ease-in both;
+  --animate-pulsar: pulsar 1200ms var(--ease-in-out) infinite alternate;
+  @keyframes caer {
+    to {
+      transform: translateY(80vh);
+      opacity: 0;
+    }
+  }
+  @keyframes pulsar {
+    from {
+      transform: scaleY(0.4);
+    }
+  }
+  @keyframes crecer {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
@@ -104,6 +131,11 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
   body {
     background: var(--color-mist-white);
     color: var(--color-kuota-navy);
@@ -135,8 +167,7 @@
     *,
     ::before,
     ::after {
-      animation-duration: 120ms !important;
-      animation-iteration-count: 1 !important;
+      animation: none !important;
       transition-duration: 120ms !important;
       transition-property: opacity, color, background-color, border-color !important;
       scroll-behavior: auto !important;

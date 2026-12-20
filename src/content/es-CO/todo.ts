@@ -1,0 +1,5 @@
+export * from './componentes'
+export * from './general'
+export * from './interno'
+export * from './landing'
+export * from './solicitud'

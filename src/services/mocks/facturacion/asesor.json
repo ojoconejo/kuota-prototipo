@@ -1,0 +1,6 @@
+{
+  "meses_con_facturacion": 60,
+  "facturado_12_meses": 5900000000,
+  "dias_promedio_cobro": 72,
+  "concentracion_top3_clientes": 0.33
+}

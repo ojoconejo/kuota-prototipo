@@ -63,7 +63,8 @@ const boxBase =
 const box = (error?: string) => `${boxBase} ${error ? 'border-error' : 'border-field'}`
 
 // El foco lo dibuja la caja, que también contiene el prefijo y el ícono.
-const control = 'h-full w-full min-w-0 bg-transparent text-body outline-none focus-visible:outline-none'
+const control =
+  'h-full w-full min-w-0 bg-transparent text-body outline-none focus-visible:outline-none'
 
 interface FieldProps extends Common, InputHTMLAttributes<HTMLInputElement> {
   prefix?: string

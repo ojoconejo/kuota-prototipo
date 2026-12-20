@@ -8,6 +8,7 @@ export default defineConfig(
   js.configs.recommended,
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
+  { rules: { '@typescript-eslint/no-unused-vars': ['error', { varsIgnorePattern: '^_' }] } },
   {
     files: ['src/**/*.tsx'],
     ignores: ['**/*.test.tsx'],

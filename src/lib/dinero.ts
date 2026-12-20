@@ -24,3 +24,8 @@ export const formatoFrase = (monto: number) =>
 /** Para lectores de pantalla: 120 millones de pesos. */
 export const formatoHablado = (monto: number) =>
   esMillonCerrado(monto) ? `${enMillones(monto)} de pesos` : `${numero.format(monto)} pesos`
+
+const porcentaje = new Intl.NumberFormat('es-CO', { style: 'percent', maximumFractionDigits: 2 })
+
+/** 0.2877 → 28,77% (sin el espacio que agrega Intl). */
+export const formatoPorcentaje = (valor: number) => porcentaje.format(valor).replace(/\s/g, '')

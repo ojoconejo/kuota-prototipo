@@ -6,12 +6,13 @@ import { Alert } from './Alert'
 import { Button } from './Button'
 import { Card } from './Card'
 import { Checkbox } from './Checkbox'
+import { CupoCard } from './CupoCard'
 import { Field, Select } from './Field'
-import { Money } from './Money'
 import { OptionCards } from './OptionCards'
 import { Stepper } from './Stepper'
 
 const t = textos.componentes
+const plazos = [6, 12].map((meses) => ({ value: String(meses), label: textos.comun.meses(meses) }))
 
 const tiposDeSolicitante = [
   { value: 'empresa', title: t.empresa, description: t.empresaDetalle, icon: Building2 },
@@ -53,7 +54,7 @@ export function Componentes() {
           <Field label={t.correo} hint={t.ayudaCorreo} type="email" autoComplete="email" />
           <Field label={t.ventas} prefix="$" inputMode="numeric" />
           <Field label={t.nit} error={t.errorNit} inputMode="numeric" defaultValue="900.111.112" />
-          <Select label={t.plazo} placeholder={t.eligePlazo} options={t.plazos} defaultValue="" />
+          <Select label={t.plazo} placeholder={t.eligePlazo} options={plazos} defaultValue="" />
         </Seccion>
 
         <Seccion titulo={t.seleccion}>
@@ -78,17 +79,13 @@ export function Componentes() {
         <Seccion titulo={t.pasos}>
           {([1, 2, 3, 4] as const).map((tramo) => (
             // En navy: el amarillo aparece una sola vez por pantalla.
-            <Stepper key={tramo} current={tramo} highlight={tramo === 2 ? 'yellow' : 'navy'} />
+            <Stepper key={tramo} current={tramo} highlight="navy" />
           ))}
         </Seccion>
 
         <Seccion titulo={t.monto}>
           <Card>
-            <p className="text-caption text-ash">{t.montoAntetitulo}</p>
-            <p className="my-16 font-display text-amount font-bold">
-              <Money value={120_000_000} />
-            </p>
-            <p className="text-caption text-ash">{t.montoAviso}</p>
+            <CupoCard monto={120_000_000} cuota={6_100_000} plazo={24} />
           </Card>
         </Seccion>
       </div>

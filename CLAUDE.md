@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Qué sección de las pautas leer según la tarea: 4 landing · 5 pantallas del flujo y sus textos · 6 asesor, modo demo y escenarios · 7 motor y administrador · 8 APIs y mocks · 9 seguridad, accesibilidad y criterios de aceptación.
 
-Falta la carpeta `brand/` (logos). No se inventan: `src/ui/Logo.tsx` usa texto provisional hasta que lleguen a `public/brand/`.
+El logo y los íconos están en `public/brand/`: `kuota.svg` para fondos claros y `kuota-blanco.svg` sobre la foto de la landing (`<Logo claro />`). No se redibujan ni se cambian sus colores; a los SVG solo se les recortó el margen del `viewBox`.
 
 ## Comandos
 

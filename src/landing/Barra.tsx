@@ -40,7 +40,7 @@ export function Barra({ onCupo, onAsesor }: BarraProps) {
       }`}
     >
       <div className="mx-auto flex max-w-1200 items-center justify-between gap-16 px-24 py-12">
-        <Logo />
+        <Logo claro={!solida} />
         <nav aria-label={t.etiqueta} className="hidden lg:block">
           <ul className="flex">
             {t.enlaces.map(({ id, texto }) => (

@@ -19,7 +19,7 @@ Son supuestos de diseño, no política de riesgo validada. Se editan en el admin
 
 ## Base técnica
 
-- **Logo provisional.** Solo el nombre en la fuente de títulos, sin imitar el ícono. Cuando lleguen los archivos oficiales van en `public/brand/` y se cambia `src/ui/Logo.tsx`.
+- **Logo.** Los archivos oficiales están en `public/brand/`, con su forma y sus colores. Al `viewBox` de los SVG se le quitó el margen vacío para que el logo mida 32 px de alto sin espacio sobrante. Sobre la foto de la landing va la versión blanca; con la barra sólida, la de color.
 - **Unidad de espacio de 1 px.** Los tokens dicen `--spacing-24: 24px`, pero en Tailwind `p-24` serían 96 px y `p-8` chocaría con el token. Con `--spacing: 1px`, el número de la clase siempre son píxeles.
 - **Valores de fábrica de Tailwind borrados.** Un color, tamaño de texto, radio o sombra fuera del sistema no genera ninguna clase.
 - **Fuentes dentro del proyecto** y no desde Google Fonts: funciona sin internet y no llama a terceros.

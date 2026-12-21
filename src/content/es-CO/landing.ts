@@ -3,8 +3,8 @@ export const landing = {
   nav: {
     etiqueta: 'Secciones',
     enlaces: [
-      { id: 'como-funciona', texto: 'Cómo funciona' },
       { id: 'simulador', texto: 'Simulador' },
+      { id: 'como-funciona', texto: 'Cómo funciona' },
       { id: 'seguridad', texto: 'Seguridad' },
       { id: 'preguntas', texto: 'Preguntas' },
     ],

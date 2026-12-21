@@ -48,7 +48,6 @@ function Inicio() {
       <p className="-mt-16 text-slate">
         {t.inicio.saludo(textos.interno.personas[rol].nombre.split(' ')[0]!)}
       </p>
-      <Alert tone="warning" title={t.aviso} />
       <BorradorPendiente />
       <ul className="grid gap-16 md:grid-cols-2">
         {SECCIONES.map((seccion) => {
@@ -137,9 +136,6 @@ export function Admin() {
           </Alert>
         )}
         {contenido}
-        {actual || perfil ? (
-          <p className="mt-auto border-t border-pebble pt-16 text-caption text-ash">{t.aviso}</p>
-        ) : null}
         <CambiosPendientes />
       </div>
     </Interno>

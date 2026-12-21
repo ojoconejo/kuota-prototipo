@@ -156,7 +156,6 @@ export const landing = {
   },
   testimonios: {
     titulo: 'Así se siente pedirlo con calma',
-    etiqueta: 'Ejemplo ilustrativo',
     citas: [
       {
         texto: 'Supe cuánto me podían prestar antes de buscar un solo papel.',

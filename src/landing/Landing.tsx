@@ -670,17 +670,12 @@ function Testimonios() {
         {t.testimonios.citas.map(({ texto, nombre, cargo, ciudad }) => (
           <li key={nombre} className="rounded-2xl border border-pebble bg-pure-white p-32">
             <figure className="flex h-full flex-col gap-24">
-              <div className="flex items-center justify-between">
-                <Quote
-                  aria-hidden
-                  size={32}
-                  strokeWidth={1.5}
-                  className="fill-aqua/20 text-aqua-deep"
-                />
-                <p className={`${chip} bg-aqua-mist font-medium text-info`}>
-                  {t.testimonios.etiqueta}
-                </p>
-              </div>
+              <Quote
+                aria-hidden
+                size={32}
+                strokeWidth={1.5}
+                className="fill-aqua/20 text-aqua-deep"
+              />
               <blockquote className="flex-1 font-display text-heading-sm font-semibold text-balance">
                 {texto}
               </blockquote>

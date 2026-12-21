@@ -272,8 +272,6 @@ export const admin = {
       },
     },
   },
-  aviso:
-    'Los valores predeterminados son supuestos de diseño, no política de riesgo validada. Ningún atributo protegido (sexo, edad, etnia, religión) se usa en las reglas.',
   rol: 'Entrar como',
   roles: { analista: 'Analista de riesgo', aprobador: 'Aprobador' },
   usuraVencida: 'Carga la usura del mes para seguir emitiendo ofertas',

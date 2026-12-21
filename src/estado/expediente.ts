@@ -69,6 +69,8 @@ export interface Expediente {
   creado: string
   escenario: string | null
   canal: Canal
+  /** Cómo empezó: no cambia aunque después la retome un asesor. Falta en sesiones viejas. */
+  origen?: Canal
   /** El asesor llena la solicitud con el cliente al lado. */
   asesorAlLado: boolean
   respuestas: Respuestas
@@ -155,6 +157,7 @@ export function expedienteNuevo(): Expediente {
     creado: ahora(),
     escenario: null,
     canal: 'autogestion',
+    origen: 'autogestion',
     asesorAlLado: false,
     respuestas: {
       tipo: null,
@@ -264,6 +267,9 @@ export const useEstado = create<Estado>()(
     { name: 'kuota-solicitud', version: 1, storage: createJSONStorage(() => sessionStorage) },
   ),
 )
+
+/** Cómo empezó la solicitud: por su cuenta o con un asesor. */
+export const origenDe = (expediente: Expediente): Canal => expediente.origen ?? expediente.canal
 
 export const expedienteActual = () => {
   const { expedientes, actualId } = useEstado.getState()

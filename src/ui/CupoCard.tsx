@@ -24,16 +24,18 @@ interface CupoCardProps {
   cuota: number
   plazo: number
   className?: string
+  /** El monto sube desde cero al aparecer. */
+  contar?: boolean
   children?: ReactNode
 }
 
 /** La única pieza amarilla de la pantalla donde aparezca. */
-export function CupoCard({ monto, cuota, plazo, className = '', children }: CupoCardProps) {
+export function CupoCard({ monto, cuota, plazo, className = '', contar, children }: CupoCardProps) {
   return (
     <div className={className}>
       <p className="text-caption text-ash">{textos.cupo.antetitulo}</p>
       <div className="my-16 flex items-center justify-between gap-16 font-display text-heading font-bold sm:text-heading-lg lg:text-display">
-        <Money value={monto} />
+        <Money value={monto} contar={contar} />
         <BarrasCupo />
       </div>
       <p className="text-slate">{textos.cupo.cuota(formatoPesos(cuota), plazo)}</p>

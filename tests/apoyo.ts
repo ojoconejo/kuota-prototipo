@@ -1,4 +1,4 @@
-import { test as base, expect, type Page } from '@playwright/test'
+import { test as base, expect, type Locator, type Page } from '@playwright/test'
 import { textos } from '../src/content/es-CO'
 
 /** Con la fecha fija: después del 31 de diciembre de 2026 la usura precargada vence a propósito. */
@@ -28,9 +28,33 @@ export async function elegirEscenario(page: Page, id: string) {
   await cerrarDemo(page)
 }
 
+/** Las casillas de React Aria esconden el input nativo: se marcan con un clic en su texto, como lo hace una persona. */
+export async function marcar(page: Page, etiqueta: string) {
+  await page.getByText(etiqueta, { exact: true }).click()
+  await expect(page.getByRole('checkbox', { name: etiqueta })).toBeChecked()
+}
+
+/** Las listas son de React Aria: se abren y se elige la opción, como lo haría una persona. */
+export async function elegir(
+  page: Page,
+  etiqueta: string,
+  opcion: string | { index: number },
+  zona: Page | Locator = page,
+) {
+  // El nombre del botón es «valor elegido + etiqueta»: se busca el que termina en la etiqueta.
+  const fin = new RegExp(`${etiqueta.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`)
+  await zona.getByRole('button', { name: fin }).click()
+  const opciones = page.getByRole('option')
+  await (
+    typeof opcion === 'string'
+      ? opciones.filter({ hasText: opcion }).first()
+      : opciones.nth(opcion.index)
+  ).click()
+}
+
 export async function saltarA(page: Page, pantalla: keyof typeof demo.pantallas) {
   const panel = await abrirDemo(page)
-  await panel.getByRole('combobox', { name: demo.elegirPantalla }).selectOption(pantalla)
+  await elegir(page, demo.elegirPantalla, demo.pantallas[pantalla], panel)
   await page.waitForURL(/#\/solicitud\//)
   await cerrarDemo(page)
 }

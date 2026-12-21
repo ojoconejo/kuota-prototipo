@@ -129,7 +129,7 @@ function AutorizacionPropia() {
       key={clave}
       label={a.casillas[clave]}
       checked={marcadas[clave]}
-      onChange={(event) => setMarcadas({ ...marcadas, [clave]: event.target.checked })}
+      onChange={(marcada) => setMarcadas({ ...marcadas, [clave]: marcada })}
     >
       {clave === 'centrales' && (
         <TextButton onClick={() => setPanel(true)}>{a.queConsultamos}</TextButton>

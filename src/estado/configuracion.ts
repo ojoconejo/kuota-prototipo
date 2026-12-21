@@ -3,6 +3,8 @@ import { persist } from 'zustand/middleware'
 import { configuracionInicial, type Configuracion } from '../motor/configuracion'
 
 export type Rol = 'analista' | 'aprobador'
+/** Quién usa las vistas internas. El asesor no entra al administrador. */
+export type RolInterno = 'asesor' | Rol
 
 export interface Borrador {
   config: Configuracion
@@ -24,7 +26,11 @@ interface EstadoConfiguracion {
   rol: Rol
   versiones: Version[]
   borrador: Borrador | null
+  /** Cambios hechos y aún sin proponer. null: no hay ninguno. */
+  edicion: Configuracion | null
   cambiarRol: (rol: Rol) => void
+  editar: (config: Configuracion) => void
+  descartarEdicion: () => void
   proponer: (config: Configuracion, motivo: string) => void
   descartar: () => void
   publicar: () => void
@@ -51,10 +57,14 @@ export const useConfiguracion = create<EstadoConfiguracion>()(
       rol: 'analista',
       versiones: [predeterminada],
       borrador: null,
+      edicion: null,
       cambiarRol: (rol) => set({ rol }),
+      editar: (config) => set({ edicion: config }),
+      descartarEdicion: () => set({ edicion: null }),
       proponer: (config, motivo) =>
         set(({ rol }) => ({
           borrador: { config, motivo, autor: rol, fecha: new Date().toISOString() },
+          edicion: null,
         })),
       descartar: () => set({ borrador: null }),
       publicar: () =>
@@ -66,9 +76,10 @@ export const useConfiguracion = create<EstadoConfiguracion>()(
             aprobador: rol,
             fecha: new Date().toISOString(),
           }
-          return { versiones: [...versiones, version], borrador: null }
+          // Lo que se editaba partía de la versión anterior: se empieza de la nueva.
+          return { versiones: [...versiones, version], borrador: null, edicion: null }
         }),
-      restablecer: () => set({ versiones: [predeterminada], borrador: null }),
+      restablecer: () => set({ versiones: [predeterminada], borrador: null, edicion: null }),
     }),
     { name: 'kuota-configuracion', version: 1 },
   ),
@@ -76,3 +87,7 @@ export const useConfiguracion = create<EstadoConfiguracion>()(
 
 export const configuracionVigente = () => useConfiguracion.getState().versiones.at(-1)!.config
 export const useConfigVigente = () => useConfiguracion((estado) => estado.versiones.at(-1)!.config)
+
+/** La configuración que se está editando: la vigente más los cambios sin proponer. */
+export const useEdicion = () =>
+  useConfiguracion((estado) => estado.edicion ?? estado.versiones.at(-1)!.config)

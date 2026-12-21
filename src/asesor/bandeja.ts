@@ -26,23 +26,24 @@ export function tiempoContacto(e: Expediente, ahora: number): Tiempo | null {
 }
 
 /** Solicitudes ficticias para que la bandeja no esté vacía. */
-const EJEMPLOS: { escenario: string; hasta: Ruta; limite?: number }[] = [
-  { escenario: 'asesor', hasta: 'resultado', limite: 2 * HORA },
+const EJEMPLOS: { escenario: string; hasta: Ruta; limite?: number; conAsesor?: boolean }[] = [
+  { escenario: 'asesor', hasta: 'resultado', limite: 2 * HORA, conAsesor: true },
   { escenario: 'no-validado', hasta: 'resultado', limite: -HORA },
   { escenario: 'contraoferta', hasta: 'documentos' },
   { escenario: 'preaprobado', hasta: 'estado' },
-  { escenario: 'facultades', hasta: 'oferta' },
+  { escenario: 'facultades', hasta: 'oferta', conAsesor: true },
 ]
 
 export async function sembrarBandeja() {
   const { expedientes, guardar } = useEstado.getState()
   const presentes = new Set(Object.values(expedientes).map(({ escenario }) => escenario))
   const nuevos: Expediente[] = []
-  for (const { escenario, hasta, limite } of EJEMPLOS) {
+  for (const { escenario, hasta, limite, conAsesor } of EJEMPLOS) {
     if (presentes.has(escenario)) continue
     const datos = escenarios.find(({ id }) => id === escenario)!
     const expediente = await completarHasta(expedienteDe(datos), hasta)
     expediente.id = `K-${datos.nit.slice(-6)}`
+    if (conAsesor) Object.assign(expediente, { origen: 'asistido', canal: 'asistido' })
     if (limite) expediente.limiteContacto = new Date(Date.now() + limite).toISOString()
     nuevos.push(expediente)
   }

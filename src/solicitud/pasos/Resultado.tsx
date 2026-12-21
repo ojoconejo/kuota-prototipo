@@ -46,7 +46,7 @@ function Cupo() {
   if (!decision) return null
   return (
     <Card className="sm:p-32">
-      <CupoCard monto={decision.monto} cuota={decision.cuota} plazo={decision.plazo}>
+      <CupoCard contar monto={decision.monto} cuota={decision.cuota} plazo={decision.plazo}>
         <p className="mt-16 text-body-sm text-slate">{t.aviso}</p>
       </CupoCard>
     </Card>

@@ -124,7 +124,7 @@ export function Oferta() {
         <div aria-live="polite">
           <p className="text-body-sm text-slate">{t.monto}</p>
           <p className="font-display text-heading-lg font-bold sm:text-display">
-            <Money value={elegida.monto} />
+            <Money contar value={elegida.monto} />
           </p>
         </div>
         <dl className="grid gap-x-24 gap-y-16 sm:grid-cols-2">
@@ -183,7 +183,7 @@ export function Oferta() {
         hint={t.diaPagoAyuda}
         options={dias}
         value={String(diaPago)}
-        onChange={(event) => setDiaPago(Number(event.target.value))}
+        onChange={(valor) => setDiaPago(Number(valor))}
       />
       <section>
         <h2 className="mb-16 text-heading-sm">{t.costo}</h2>

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import { textos } from '../content/es-CO'
 import { configuracionVigente, useConfigVigente } from '../estado/configuracion'
 import {
+  origenDe,
   useEstado,
   type Alerta,
   type Autorizacion,
@@ -19,11 +20,11 @@ import { terminarEstudio } from '../solicitud/estudio'
 import { pantallas, puedeSeguir, rutaPermitida } from '../solicitud/pantallas'
 import { plazosDisponibles } from '../solicitud/oferta'
 import { Button } from '../ui/Button'
-import { Card } from '../ui/Card'
 import { Checkbox } from '../ui/Checkbox'
 import { Dialog } from '../ui/Dialog'
 import { Field, Select } from '../ui/Field'
 import { PillOptions } from '../ui/PillOptions'
+import { Origen } from './Origen'
 
 const t = textos.asesor
 const d = t.detalle
@@ -95,7 +96,7 @@ function PedirDocumento({ expediente, onClose }: { expediente: Expediente; onClo
             value,
             label: nombre,
           }))}
-          onChange={(event) => setTipo(event.target.value as TipoDocumento)}
+          onChange={(valor) => setTipo(valor as TipoDocumento)}
         />
         <Button onClick={pedir}>{a.documentoPedir}</Button>
       </div>
@@ -140,8 +141,8 @@ function ProponerEstructura({
         <Checkbox
           label={a.fng}
           checked={conFng}
-          onChange={(event) => {
-            setConFng(event.target.checked)
+          onChange={(marcada) => {
+            setConFng(marcada)
             setPropuesta(null)
           }}
         />
@@ -189,16 +190,28 @@ function Acciones({ expediente }: { expediente: Expediente }) {
   const exigeComite = expediente.respuestas.montoPedido > reglas.umbralAsesor
   const cerrar = () => setDialogo(null)
 
+  // Con un “No pudimos validar” o un “No por ahora” el cliente no tiene pantalla para seguir:
+  // retomar lo dejaría frente a su propio mensaje de cierre.
+  const cerrada = decision !== null && !puedeSeguir(expediente)
+  const salida = decision?.salida === 'no_validado' ? 'no_validado' : 'no_por_ahora'
+  const conmigo = { ...expediente, asesorAlLado: true, canal: 'asistido' as const }
+  // Al punto más avanzado al que llegó el cliente.
+  const destino = rutaPermitida(conmigo, pantallas.at(-1)!.ruta)
+
   return (
     <Bloque titulo={a.titulo}>
+      {cerrada && (
+        <p className="mb-16 rounded-xl bg-navy-tint px-16 py-12 text-body-sm">
+          {a.sinRetomar[salida]}
+        </p>
+      )}
       <div className="flex flex-wrap items-center gap-12">
-        {!desembolso && (
+        {!desembolso && !cerrada && (
           <Button
+            flecha
             onClick={() => {
-              const conmigo = { ...expediente, asesorAlLado: true, canal: 'asistido' as const }
               abrir(conmigo)
-              // Al punto más avanzado al que llegó el cliente.
-              void navigate(`/solicitud/${rutaPermitida(conmigo, pantallas.at(-1)!.ruta)}`)
+              void navigate(`/solicitud/${destino}`)
             }}
           >
             {a.retomar}
@@ -241,6 +254,7 @@ function Acciones({ expediente }: { expediente: Expediente }) {
         )}
       </div>
       <div className="mt-12 flex flex-col gap-4 text-body-sm text-slate empty:hidden">
+        {!desembolso && !cerrada && <p>{a.retomarEn(textos.demo.pantallas[destino])}</p>}
         {contactado && <p>{a.contactado(fechaHora(new Date(contactado)))}</p>}
         {abierta && exigeComite && !hitos.decision && (
           <p>
@@ -306,11 +320,14 @@ export function Detalle({ expediente }: { expediente: Expediente }) {
     { nombre: textos.asesor.columnas.perfil, valor: perfil?.nombre ?? t.sinPerfil },
     ...(decision?.tamano ? [{ nombre: d.tamano, valor: d.tamanos[decision.tamano] }] : []),
   ]
+  const origen = origenDe(expediente)
   return (
-    <Card className="flex flex-col gap-32 sm:p-32">
-      <div>
-        <p className="text-caption text-ash">{expediente.id}</p>
-        <h2 className="text-heading-sm">{nombreDe(expediente)}</h2>
+    <div className="flex flex-col gap-32">
+      <div className="flex flex-wrap items-center gap-12">
+        <Origen
+          origen={origen}
+          pidioAsesor={origen === 'autogestion' && expediente.canal === 'asistido'}
+        />
         <p className="text-body-sm text-slate">
           {empresa ? nitCompleto(respuestas.nit) : d.reserva}
         </p>
@@ -386,6 +403,6 @@ export function Detalle({ expediente }: { expediente: Expediente }) {
         </div>
       </div>
       <Notas expediente={expediente} />
-    </Card>
+    </div>
   )
 }

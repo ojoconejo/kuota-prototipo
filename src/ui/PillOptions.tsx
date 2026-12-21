@@ -1,3 +1,6 @@
+import { Label, Radio, RadioGroup } from 'react-aria-components'
+import { etiqueta } from './Field'
+
 interface PillOptionsProps<T extends string | number> {
   legend: string
   name: string
@@ -15,26 +18,27 @@ export function PillOptions<T extends string | number>({
   onChange,
 }: PillOptionsProps<T>) {
   return (
-    <fieldset>
-      <legend className="mb-8 text-body-sm font-medium">{legend}</legend>
+    <RadioGroup
+      name={name}
+      value={value === null ? null : String(value)}
+      onChange={(elegido) => {
+        const opcion = options.find((o) => String(o.value) === elegido)
+        if (opcion) onChange(opcion.value)
+      }}
+      orientation="horizontal"
+    >
+      <Label className={`mb-8 block ${etiqueta}`}>{legend}</Label>
       <div className="flex flex-wrap gap-8">
         {options.map((option) => (
-          <label
+          <Radio
             key={option.value}
-            className="flex min-h-44 cursor-pointer items-center rounded-full border border-field bg-pure-white px-16 text-body-sm font-medium transition-colors duration-120 hover:bg-aqua-mist has-checked:border-aqua has-checked:bg-aqua has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-aqua-deep"
+            value={String(option.value)}
+            className="flex min-h-44 cursor-pointer items-center rounded-full border border-field bg-pure-white px-16 text-body-sm font-medium transition-[background-color,border-color,scale] duration-200 hover:border-kuota-navy data-pressed:scale-95 data-selected:border-aqua data-selected:bg-aqua data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-aqua-deep"
           >
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={value === option.value}
-              onChange={() => onChange(option.value)}
-              className="sr-only"
-            />
             {option.label}
-          </label>
+          </Radio>
         ))}
       </div>
-    </fieldset>
+    </RadioGroup>
   )
 }

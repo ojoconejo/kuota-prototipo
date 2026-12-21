@@ -56,9 +56,26 @@ export function cambiosEntre(antes: Configuracion, despues: Configuracion): Camb
     }
     return comparar(previo, perfil, t.perfil.campos, `${previo.nombre}: `)
   })
+  const eliminados = antes.perfiles
+    .filter(({ id }) => !despues.perfiles.some((perfil) => perfil.id === id))
+    .map(({ nombre }) => ({
+      campo: t.borrador.eliminado,
+      antes: nombre,
+      despues: t.borrador.yaNoEsta,
+    }))
+  // El motor toma el primer perfil que se cumpla: el orden también es un cambio.
+  const comunes = (de: Configuracion, en: Configuracion) =>
+    de.perfiles.filter(({ id }) => en.perfiles.some((perfil) => perfil.id === id))
+  const ordenAntes = comunes(antes, despues).map(({ nombre }) => nombre)
+  const ordenDespues = comunes(despues, antes).map(({ nombre }) => nombre)
+  const orden = comunes(antes, despues).some(({ id }, i) => comunes(despues, antes)[i]?.id !== id)
+    ? [{ campo: t.borrador.orden, antes: ordenAntes.join(', '), despues: ordenDespues.join(', ') }]
+    : []
   const { margenes: _texto, sectores, ...reglas } = t.reglas
   return [
     ...perfiles,
+    ...eliminados,
+    ...orden,
     ...comparar(antes.tasas, despues.tasas, {
       usura: t.tasas.usura,
       vigenciaDesde: t.tasas.vigenciaDesde,

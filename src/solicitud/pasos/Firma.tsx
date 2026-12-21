@@ -115,7 +115,7 @@ export function Firma() {
       <Checkbox
         label={t.terminos}
         checked={terminos}
-        onChange={(event) => setTerminos(event.target.checked)}
+        onChange={(marcada) => setTerminos(marcada)}
       />
       {destino && (
         <div className="flex flex-col gap-16">

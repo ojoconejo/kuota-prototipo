@@ -1,9 +1,11 @@
-import type { Page } from '@playwright/test'
+import type { FileChooser, Page } from '@playwright/test'
 import { textos } from '../src/content/es-CO'
 import {
+  marcar,
   abrirDemo,
   comun,
   demo,
+  elegir,
   elegirEscenario,
   enPantalla,
   s,
@@ -18,7 +20,14 @@ const sinDatosEncontrados = async (page: Page) =>
 
 const foto = { name: 'foto.png', mimeType: 'image/png', buffer: Buffer.from('foto') }
 const pdf = { name: 'documento.pdf', mimeType: 'application/pdf', buffer: Buffer.from('pdf') }
-const archivo = (page: Page, nombre: string) => page.getByLabel(nombre)
+/** Los botones de archivo abren el selector del sistema, como para una persona. */
+const archivo = (page: Page, nombre: string) => ({
+  setInputFiles: async (contenido: Parameters<FileChooser['setFiles']>[0]) => {
+    const selector = page.waitForEvent('filechooser')
+    await page.getByRole('button', { name: nombre }).click()
+    await (await selector).setFiles(contenido)
+  },
+})
 
 test('una empresa preaprobada llega del simulador al desembolso', async ({ page }) => {
   test.slow()
@@ -69,8 +78,8 @@ test('una empresa preaprobada llega del simulador al desembolso', async ({ page 
     'aria-disabled',
     'true',
   )
-  await page.getByLabel(s.autorizacion.casillas.centrales).check()
-  await page.getByLabel(s.autorizacion.casillas.datos).check()
+  await marcar(page, s.autorizacion.casillas.centrales)
+  await marcar(page, s.autorizacion.casillas.datos)
   await seguir(page, s.autorizacion.boton)
 
   await enPantalla(page, s.analisis.titulo)
@@ -114,18 +123,18 @@ test('una empresa preaprobada llega del simulador al desembolso', async ({ page 
   await seguir(page, s.estado.ver)
 
   await enPantalla(page, s.oferta.titulo)
-  await expect(page.getByLabel(s.oferta.diaPago)).toHaveValue('15')
+  await expect(page.getByRole('button', { name: s.oferta.diaPago })).toContainText('15')
   await seguir(page, s.oferta.aceptar)
 
   await enPantalla(page, s.firma.titulo)
   await expect(page.getByLabel(s.firma.terminos)).not.toBeChecked()
-  await page.getByLabel(s.firma.terminos).check()
+  await marcar(page, s.firma.terminos)
   await page.getByLabel(s.codigo.etiqueta).fill('246810')
   await seguir(page, s.firma.boton)
 
   await enPantalla(page, s.cuenta.titulo)
   const llenarCuenta = async (titular: string) => {
-    await page.getByLabel(s.cuenta.banco, { exact: true }).selectOption({ index: 1 })
+    await elegir(page, s.cuenta.banco, { index: 1 })
     await page.getByText(s.cuenta.corriente, { exact: true }).click()
     await page.getByLabel(s.cuenta.numero).fill('00123454821')
     await page.getByLabel(s.cuenta.titular).fill(titular)
@@ -164,8 +173,8 @@ for (const [id, esperado] of [
       await seguir(page)
     }
     await enPantalla(page, s.autorizacion.titulo)
-    await page.getByLabel(s.autorizacion.casillas.centrales).check()
-    await page.getByLabel(s.autorizacion.casillas.datos).check()
+    await marcar(page, s.autorizacion.casillas.centrales)
+    await marcar(page, s.autorizacion.casillas.datos)
     await seguir(page, s.autorizacion.boton)
     await enPantalla(page, esperado)
   })

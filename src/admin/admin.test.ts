@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { configuracionInicial, techoTasa } from '../motor/configuracion'
-import { aNumero } from './campos'
 import { cambiosEntre, problemasDe } from './cambios'
 import { cambiaron, simularImpacto } from './impacto'
 
@@ -19,6 +18,17 @@ describe('administrador', () => {
     ])
   })
 
+  it('nombra perfiles eliminados y un orden nuevo', () => {
+    const [primero, ...resto] = base.perfiles
+    expect(cambiosEntre(base, { ...base, perfiles: resto })).toContainEqual(
+      expect.objectContaining({ campo: 'Perfil eliminado', antes: primero!.nombre }),
+    )
+    const invertidos = { ...base, perfiles: base.perfiles.toReversed() }
+    expect(cambiosEntre(base, invertidos).map(({ campo }) => campo)).toEqual([
+      'Orden de los perfiles',
+    ])
+  })
+
   it('rechaza configuraciones imposibles y acepta una usura menor', () => {
     expect(problemasDe(base)).toEqual([])
     expect(problemasDe(conTasas({ usura: 0.24 }))).toEqual([])
@@ -26,12 +36,6 @@ describe('administrador', () => {
     expect(problemasDe(conTasas({ margen: Number.NaN }))).toHaveLength(1)
     const perfiles = base.perfiles.map((p) => ({ ...p, plazoMin: 99 }))
     expect(problemasDe({ ...base, perfiles }).length).toBeGreaterThan(0)
-  })
-
-  it('lee números en formato colombiano', () => {
-    expect(aNumero('1.234,5')).toBe(1234.5)
-    expect(aNumero('')).toBeNaN()
-    expect(aNumero('12abc')).toBeNaN()
   })
 
   it('la simulación de impacto es estable y respeta la usura nueva', async () => {

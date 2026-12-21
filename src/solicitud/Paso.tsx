@@ -9,6 +9,7 @@ import { Alert } from '../ui/Alert'
 import { Button } from '../ui/Button'
 import { Dialog } from '../ui/Dialog'
 import { Logo } from '../ui/Logo'
+import { PanelRuta } from './PanelRuta'
 import { Stepper } from '../ui/Stepper'
 import { TextButton } from '../ui/TextButton'
 import { pantallas, type Ruta } from './pantallas'
@@ -77,7 +78,8 @@ export function Paso({
   const [dialogo, setDialogo] = useState<'guardar' | 'asesor' | null>(null)
   const tituloRef = useRef<HTMLHeadingElement>(null)
   const pantalla = pantallas.find((p) => p.ruta === ruta)!
-  const ancho = pantalla.ancha ? 'max-w-720' : 'max-w-560'
+  // En pantallas grandes el formulario va en una tarjeta, con la ruta al lado.
+  const ancho = pantalla.ancha ? 'max-w-720 lg:max-w-800' : 'max-w-560 lg:max-w-640'
   const cerrar = () => setDialogo(null)
 
   useEffect(() => {
@@ -117,44 +119,49 @@ export function Paso({
         </div>
       </header>
       {/* En móvil el formulario no hace caja: así la barra queda pegada abajo, después del pie. */}
-      <main className="flex flex-1 flex-col max-sm:contents">
-        <form
-          noValidate
-          onSubmit={(event) => {
-            event.preventDefault()
-            onSubmit?.()
-          }}
-          className={`mx-auto flex w-full flex-1 flex-col px-24 pt-40 pb-56 max-sm:contents ${ancho}`}
-        >
-          <div className="flex flex-col gap-24 pb-40 max-sm:flex-1 max-sm:px-24 max-sm:pt-40">
-            <div>
-              <h1 ref={tituloRef} tabIndex={-1} className="text-heading">
-                {titulo}
-              </h1>
-              {intro && <div className="mt-8 text-slate">{intro}</div>}
+      <main className="flex flex-1 flex-col max-sm:contents lg:fondo-amanecer">
+        <div className="flex flex-1 max-sm:contents lg:mx-auto lg:w-full lg:max-w-1200 lg:items-start lg:justify-center lg:gap-40 lg:px-24 lg:pt-40 lg:pb-56">
+          <form
+            noValidate
+            onSubmit={(event) => {
+              event.preventDefault()
+              onSubmit?.()
+            }}
+            className={`mx-auto flex w-full flex-1 flex-col px-24 pt-40 pb-56 max-sm:contents lg:mx-0 lg:rounded-2xl lg:border lg:border-pebble lg:bg-pure-white lg:px-40 lg:pb-24 ${ancho}`}
+          >
+            <div className="flex flex-col gap-24 pb-40 max-sm:flex-1 max-sm:px-24 max-sm:pt-40">
+              <div>
+                <h1 ref={tituloRef} tabIndex={-1} className="text-heading">
+                  {titulo}
+                </h1>
+                {intro && <div className="mt-8 text-slate">{intro}</div>}
+              </div>
+              {children}
             </div>
-            {children}
-          </div>
-          {(onSubmit || acciones || !sinAtras) && (
-            <div className="flex items-start justify-between gap-16 py-16 max-sm:sticky max-sm:bottom-0 max-sm:z-20 max-sm:order-last max-sm:border-t max-sm:border-pebble max-sm:bg-mist-white max-sm:px-24">
-              {!sinAtras && (
-                <Button variant="secondary" onClick={atras} className="px-20! sm:px-28!">
-                  {textos.comun.atras}
-                </Button>
-              )}
-              {acciones}
-              {onSubmit && (
-                <Button
-                  type="submit"
-                  disabledReason={falta || undefined}
-                  className="ml-auto max-sm:flex-1"
-                >
-                  {boton}
-                </Button>
-              )}
-            </div>
-          )}
-        </form>
+            {(onSubmit || acciones || !sinAtras) && (
+              <div className="flex items-start justify-between gap-16 py-16 max-sm:sticky max-sm:bottom-0 max-sm:z-20 max-sm:order-last max-sm:border-t max-sm:border-pebble max-sm:bg-mist-white max-sm:px-24">
+                {!sinAtras && (
+                  <Button variant="secondary" onClick={atras} className="px-20! sm:px-28!">
+                    {textos.comun.atras}
+                  </Button>
+                )}
+                {acciones}
+                {onSubmit && (
+                  <Button
+                    type="submit"
+                    disabledReason={falta || undefined}
+                    className="ml-auto max-sm:flex-1"
+                  >
+                    {boton}
+                  </Button>
+                )}
+              </div>
+            )}
+          </form>
+          <aside className="sticky top-24 hidden w-340 shrink-0 lg:block">
+            <PanelRuta tramo={pantalla.tramo} />
+          </aside>
+        </div>
       </main>
       <footer className="border-t border-pebble">
         <p className="mx-auto max-w-1200 px-24 py-24 text-center text-caption text-ash">

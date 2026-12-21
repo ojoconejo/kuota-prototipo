@@ -28,6 +28,15 @@ export const comun = {
   },
 } as const
 
+/** Textos propios de los controles de formulario. */
+export const componentesBase = {
+  elige: 'Elige una opción',
+  sinResultados: 'No hay coincidencias. Revisa cómo lo escribiste.',
+  abrirCalendario: 'Abrir el calendario',
+  mesAnterior: 'Mes anterior',
+  mesSiguiente: 'Mes siguiente',
+} as const
+
 export const errores = {
   obligatorio: 'Necesitamos este dato para seguir.',
   correo: 'Revisa el correo: debe verse como nombre@empresa.com.',

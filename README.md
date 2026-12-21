@@ -60,4 +60,4 @@ Cada cambio en `main` se prueba y se publica solo en GitHub Pages. Las decisione
 ## Créditos
 
 - Datos abiertos: [RUES](https://www.datos.gov.co/resource/c82u-588k.json?$limit=2) y [DIVIPOLA](https://www.datos.gov.co/resource/gdxc-w37w.json?$limit=2), en datos.gov.co.
-- Fotos de Pexels: [taller](https://www.pexels.com/photo/man-using-bench-grinder-1659748/), de Luis Quintero, y [mercado](https://www.pexels.com/photo/woman-in-apron-16864126/), de Israel Torres.
+- Fotos generadas con IA para el prototipo (empacadora de aguacate y taller mecánico): las personas no existen.

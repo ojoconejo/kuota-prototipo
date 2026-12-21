@@ -144,7 +144,7 @@ export function Cuenta() {
             options={bancos}
             value={banco}
             error={revisado ? problemas.banco : undefined}
-            onChange={(event) => setBanco(event.target.value)}
+            onChange={(valor) => setBanco(valor)}
           />
           <PillOptions
             legend={t.tipo}

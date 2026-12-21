@@ -16,13 +16,14 @@ export const landing = {
   heroe: {
     antetitulo: 'Crédito para pymes',
     titulo: 'Descubre en 5\u00a0minutos cuánto puede crecer tu empresa',
+    /** Va en cursiva y aguamarina dentro del título. */
+    destacado: 'crecer',
     subtitulo:
       'Consulta sin compromiso cuánto crédito podría recibir tu pyme. Sin papeles para empezar y con la cuota clara desde el primer minuto.',
     boton: 'Conocer mi cupo estimado',
     simular: 'Primero quiero simular mi cuota',
     fichas: ['Sin costo', 'Sin documentos para empezar', 'Respuesta al instante'],
-    foto: 'Dueño de un taller ajusta un motor en su banco de trabajo',
-    ejemplo: 'Ejemplo ilustrativo',
+    foto: 'Una socia y un socio de una empacadora de aguacate revisan el día en una tableta, entre canastas de aguacate Hass',
   },
   credibilidad: {
     dato: 'Más de 150.000 personas ya han financiado sus planes con Kuota',
@@ -48,12 +49,30 @@ export const landing = {
         respuesta: 'Si hoy no es posible, te decimos por qué y qué mejorar.',
       },
     ],
+    /** Lo que muestran las piezas de interfaz de cada tarjeta. */
+    piezas: {
+      papeles: [
+        { nombre: 'Cámara de Comercio', estado: 'Consultado' },
+        { nombre: 'RUT', estado: 'Consultado' },
+        { nombre: 'Centrales de riesgo', estado: 'Consultado' },
+        { nombre: 'Extracto bancario', estado: 'Solo esto falta' },
+      ],
+      seguimiento: ['Recibida', 'En estudio', 'Oferta', 'Desembolso'],
+      vasAqui: 'Vas aquí',
+      porAhora: 'Por ahora no',
+      mejorar: ['Ventas de 6 meses más', 'Menos deuda frente a ventas'],
+      volver: 'Vuelve a intentarlo en 3 meses',
+    },
   },
   pasos: {
     titulo: 'Cuatro pasos, a tu ritmo',
     lista: [
       { titulo: 'Cuéntanos de tu empresa', tiempo: 'Unos 2 minutos' },
-      { titulo: 'Recibe tu cupo estimado', tiempo: 'Al instante' },
+      {
+        titulo: 'Conoce tu cupo estimado',
+        tiempo: 'Al instante',
+        nota: 'Estimación aproximada, no vinculante',
+      },
       { titulo: 'Verifica tu identidad y sube solo lo que falta', tiempo: 'Cuando te quede bien' },
       {
         titulo: 'Firma en línea y recibe el dinero en la cuenta de tu empresa',
@@ -72,13 +91,27 @@ export const landing = {
     cuota: 'Cuota mensual estimada',
     tasa: 'Tasa efectiva anual',
     total: 'Total a pagar',
-    rango: (desde: string, hasta: string) => `${desde} a ${hasta}`,
+    /** Va antes de cada cifra: el simulador muestra solo los valores mínimos. */
+    desde: 'Desde',
+    revision:
+      'Son valores mínimos de referencia. Están sujetos a revisión al terminar el estudio de tu solicitud.',
     aviso: (piso: string, techo: string) =>
       `Es una simulación con tasas entre ${piso} y ${techo} E.A. Tu tasa depende del estudio y nunca supera el máximo legal.`,
     boton: 'Quiero saber mi cupo real',
   },
   beneficios: {
-    titulo: 'Pensado para cómo funciona tu caja',
+    titulo: 'Un crédito que se adapta a tu negocio',
+    piezas: {
+      listo: 'Cupo estimado listo',
+      minutos: '4 min',
+      mes: 'Enero',
+      cobros: 'Te pagan tus clientes',
+      pago: 'Pagas tu cuota',
+      costos: ['Tasa efectiva anual', 'Comisiones', 'Seguro de vida', 'Costo total'],
+      antesDeFirmar: 'Lo ves antes de firmar',
+      asesora: 'Andrea, tu asesora',
+      mensaje: 'Hola. Ya vi lo que llevas; seguimos desde ahí.',
+    },
     tarjetas: [
       {
         titulo: 'Respuesta en minutos',
@@ -109,6 +142,9 @@ export const landing = {
   },
   requisitos: {
     titulo: 'Lo que necesitas para empezar',
+    /** La última palabra del título va resaltada y cambia cada 4 segundos; vuelve a la primera. */
+    palabra: 'empezar',
+    palabras: ['empezar', 'escalar', 'crecer', 'continuar', 'expandir', 'progresar'],
     lista: [
       'El NIT de la empresa',
       'La cédula del representante legal',
@@ -116,7 +152,7 @@ export const landing = {
     ],
     nota: 'Ideal para empresas con al menos 12 meses de matrícula. ¿Tu negocio aún no tiene RUT o eres persona natural?',
     asesor: 'Un asesor te orienta',
-    foto: 'Dueña de un puesto de comidas en una plaza de mercado, con su delantal blanco',
+    foto: 'Dueño de un taller de mecánica, con una tableta en la mano; detrás, sus ayudantes trabajan en carros sobre elevadores',
   },
   testimonios: {
     titulo: 'Así se siente pedirlo con calma',
@@ -135,7 +171,7 @@ export const landing = {
         ciudad: 'Itagüí',
       },
       {
-        texto: 'Me dijeron que todavía no, pero también qué mejorar y cuándo volver.',
+        texto: 'Me brindaron asesoría para organizar mi empresa y regresar a solicitarlo.',
         nombre: 'Paola',
         cargo: 'Dueña de una cafetería',
         ciudad: 'Cali',

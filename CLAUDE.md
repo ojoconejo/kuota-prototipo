@@ -47,6 +47,7 @@ El flujo del cliente, la vista del asesor y el administrador comparten un solo e
 - `src/solicitud/pantallas.ts`: orden y requisitos de las 17 pantallas. `rutaPermitida` decide a dónde se puede entrar; `Paso.tsx` es la estructura común.
 - `src/demo/escenarios.ts`: `completarHasta` lleva un expediente hasta cualquier pantalla. Lo usan el panel de demo, la bandeja del asesor y las pruebas. Si una pantalla pide un dato nuevo, hay que completarlo ahí.
 - `src/lib/`: dinero, NIT y dígito de verificación, festivos y días hábiles (hora de Bogotá).
+- `src/estado/configuracion.ts`: versiones publicadas, borrador por aprobar y `edicion`, la copia de trabajo que llenan las secciones del administrador hasta proponerla.
 - Persistencia: solicitud en `sessionStorage` (Zustand); configuración del administrador en `localStorage`; nada más.
 - Rutas con `HashRouter`, porque GitHub Pages no reescribe rutas. El `base` de Vite debe coincidir con el nombre del repositorio.
 

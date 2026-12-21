@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
+import { I18nProvider } from 'react-aria-components'
 import { HashRouter, Navigate, Route, Routes } from 'react-router'
 import { textos } from '../content/es-CO'
 import { Landing } from '../landing/Landing'
@@ -38,20 +39,25 @@ export function App() {
   }, [])
 
   // GitHub Pages no reescribe rutas: con hash, recargar nunca da 404.
+  // Los controles de React Aria anuncian y dan formato en español de Colombia.
   return (
-    <HashRouter>
-      <Suspense fallback={<p className="p-24 text-slate">{textos.comun.cargando}</p>}>
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/solicitud" element={<Navigate to="/solicitud/inicio" replace />} />
-          <Route path="/solicitud/:paso" element={<Solicitud />} />
-          <Route path="/asesor/:id?" element={<Asesor />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/componentes" element={<Componentes />} />
-          <Route path="*" element={<NoEncontrada />} />
-        </Routes>
-      </Suspense>
-      <Suspense fallback={null}>{conDemo && <PanelDemo />}</Suspense>
-    </HashRouter>
+    <I18nProvider locale="es-CO">
+      <HashRouter>
+        <Suspense fallback={<p className="p-24 text-slate">{textos.comun.cargando}</p>}>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/solicitud" element={<Navigate to="/solicitud/inicio" replace />} />
+            <Route path="/solicitud/:paso" element={<Solicitud />} />
+            <Route path="/asesor/:id?" element={<Asesor />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/:seccion" element={<Admin />} />
+            <Route path="/admin/:seccion/:perfil" element={<Admin />} />
+            <Route path="/componentes" element={<Componentes />} />
+            <Route path="*" element={<NoEncontrada />} />
+          </Routes>
+        </Suspense>
+        <Suspense fallback={null}>{conDemo && <PanelDemo />}</Suspense>
+      </HashRouter>
+    </I18nProvider>
   )
 }

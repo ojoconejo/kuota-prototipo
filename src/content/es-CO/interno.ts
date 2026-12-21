@@ -76,8 +76,63 @@ export const demo = {
   reiniciar: 'Reiniciar todo',
 } as const
 
+/** Encabezado de las vistas internas. Las personas son ficticias. */
+export const interno = {
+  menu: 'Secciones',
+  abrirMenu: 'Abrir el menú',
+  cerrarMenu: 'Cerrar el menú',
+  rol: 'Entrar como',
+  personas: {
+    asesor: { nombre: 'Andrea Gómez', rol: 'Asesora comercial' },
+    analista: { nombre: 'Laura Restrepo', rol: 'Analista de riesgo' },
+    aprobador: { nombre: 'Jorge Ramírez', rol: 'Aprobador' },
+  },
+  secciones: {
+    asesor: { solicitudes: 'Solicitudes', desembolsos: 'Desembolsos' },
+  },
+} as const
+
 export const asesor = {
-  titulo: 'Solicitudes',
+  titulo: 'Tu actividad',
+  bandeja: 'Solicitudes',
+  saludo: (nombre: string) => `Hola, ${nombre}. Esto es lo que tienes hoy.`,
+  kpis: {
+    titulo: 'Solicitudes por estado',
+    filtrar: (estado: string) => `Ver solo: ${estado}`,
+    quitar: 'Ver todas',
+    total: 'En la bandeja',
+  },
+  origenes: { autogestion: 'Autogestión', asistido: 'Con asesor' },
+  origen: 'Inicio',
+  pidioAsesor: 'pidió un asesor',
+  desembolsos: {
+    titulo: 'Desembolsado por mes',
+    subtitulo: 'Últimos 12 meses. Elige un mes para ver a quién se le desembolsó.',
+    simulado: 'Historial simulado para la demostración.',
+    total: 'En 12 meses',
+    eje: 'Millones de pesos',
+    millones: (valor: string) => `${valor} M`,
+    mes: (mes: string, monto: string, cantidad: number) =>
+      `${mes}: ${monto} en ${cantidad} ${cantidad === 1 ? 'desembolso' : 'desembolsos'}`,
+    cantidad: (cantidad: number) => `${cantidad} ${cantidad === 1 ? 'desembolso' : 'desembolsos'}`,
+    detalle: (mes: string) => `Desembolsos de ${mes}`,
+    resumen: {
+      total: 'Desembolsado',
+      cantidad: 'Clientes',
+      promedio: 'Promedio por cliente',
+      conAsesor: 'Con asesor',
+    },
+    columnas: {
+      cliente: 'Cliente',
+      perfil: 'Perfil',
+      monto: 'Monto',
+      plazo: 'Plazo',
+      tasa: 'Tasa E.A.',
+      origen: 'Inicio',
+      fecha: 'Fecha',
+    },
+    tabla: (mes: string) => `Clientes con desembolso en ${mes}`,
+  },
   iniciar: 'Iniciar solicitud con el cliente',
   cargando: 'Cargando solicitudes',
   filtros: {
@@ -159,6 +214,13 @@ export const asesor = {
   acciones: {
     titulo: 'Acciones',
     retomar: 'Retomar con el cliente',
+    retomarEn: (pantalla: string) => `Sigue donde quedó: ${pantalla}.`,
+    sinRetomar: {
+      no_validado:
+        'Va a revisión manual. El cliente ya vio que no pudimos validar algunos datos y no tiene una pantalla para seguir: escríbele al correo que la empresa registró en la Cámara de Comercio.',
+      no_por_ahora:
+        'El cliente recibió un “No por ahora” con qué mejorar y cuándo volver. No tiene una pantalla para seguir.',
+    },
     contacto: 'Registrar contacto',
     contactado: (fecha: string) => `Contactado el ${fecha}`,
     notaContacto: 'Se registró el contacto con el cliente.',
@@ -188,6 +250,28 @@ export const asesor = {
 
 export const admin = {
   titulo: 'Administrador de perfiles',
+  inicio: {
+    menu: 'Inicio',
+    saludo: (nombre: string) => `Hola, ${nombre}. ¿Qué quieres ajustar hoy?`,
+    tarjetas: {
+      perfiles: {
+        texto: 'Condiciones, plazos y tasas de cada perfil de préstamo.',
+        dato: (activos: number, total: number) => `${activos} activos de ${total}`,
+      },
+      tasas: {
+        texto: 'Usura vigente, interés bancario corriente, margen y piso.',
+        dato: (usura: string, hasta: string) => `Usura ${usura} hasta el ${hasta}`,
+      },
+      reglas: {
+        texto: 'Montos, umbral del asesor, cobertura y márgenes por sector.',
+        dato: (umbral: string) => `Asesor desde ${umbral}`,
+      },
+      versiones: {
+        texto: 'Qué cambió, quién lo propuso y quién lo aprobó.',
+        dato: (numero: number) => `Versión ${numero} vigente`,
+      },
+    },
+  },
   aviso:
     'Los valores predeterminados son supuestos de diseño, no política de riesgo validada. Ningún atributo protegido (sexo, edad, etnia, religión) se usa en las reglas.',
   rol: 'Entrar como',
@@ -227,7 +311,51 @@ export const admin = {
       exigeFng: 'Exige garantía del FNG',
     },
     canales: { autogestion: 'Autogestión', asistido: 'Asistido' },
-    orden: 'El motor asigna el primer perfil activo que se cumpla, de izquierda a derecha.',
+    orden: 'El motor asigna el primer perfil activo que se cumpla, de arriba abajo.',
+    columnas: {
+      orden: 'Orden',
+      nombre: 'Perfil',
+      estado: 'Estado',
+      requisitos: 'Requisitos',
+      plazo: 'Plazo',
+      tasa: 'Tasa E.A.',
+      canal: 'Canal',
+      acciones: 'Acciones',
+    },
+    activo: 'Activo',
+    inactivo: 'Inactivo',
+    requisitos: (meses: number, calificacion: number) =>
+      `${meses} meses de matrícula, calificación ${calificacion}`,
+    rango: (desde: string, hasta: string) => `${desde} a ${hasta}`,
+    plazo: (desde: number, hasta: number) => `${desde} a ${hasta} meses`,
+    editar: 'Editar',
+    editarDe: (nombre: string) => `Editar ${nombre}`,
+    activar: 'Activar',
+    desactivar: 'Desactivar',
+    activarDe: (nombre: string) => `Activar ${nombre}`,
+    desactivarDe: (nombre: string) => `Desactivar ${nombre}`,
+    eliminar: 'Eliminar',
+    eliminarDe: (nombre: string) => `Eliminar ${nombre}`,
+    subirDe: (nombre: string) => `Subir ${nombre}`,
+    bajarDe: (nombre: string) => `Bajar ${nombre}`,
+    eliminarTitulo: (nombre: string) => `¿Eliminar ${nombre}?`,
+    eliminarTexto:
+      'Sale de la configuración en edición. El motor sigue igual hasta que alguien proponga el cambio y un Aprobador lo publique.',
+    confirmarEliminar: 'Sí, eliminar',
+    nuevoTitulo: 'Perfil nuevo',
+    editarTitulo: (nombre: string) => `Editar ${nombre || 'perfil'}`,
+    grupos: {
+      general: 'General',
+      requisitos: 'Requisitos de entrada',
+      condiciones: 'Condiciones del crédito',
+    },
+    mirar: (campo: string) =>
+      `Mirar ${campo.replace(/ \([^)]*\)$/, '').toLocaleLowerCase('es-CO')}`,
+    guardar: 'Guardar en la edición',
+    cancelar: 'Cancelar',
+    volver: 'Volver a los perfiles',
+    noExiste: 'Ese perfil no está en la configuración en edición.',
+    sinCambios: 'No has cambiado nada.',
     agregar: 'Agregar perfil',
     nuevo: 'Perfil nuevo',
     duplicar: 'Duplicar',
@@ -246,6 +374,16 @@ export const admin = {
     margen: 'Margen de seguridad (puntos)',
     piso: 'Tasa mínima (% E.A.)',
     techo: (techo: string) => `Con estos valores, ninguna oferta pasa de ${techo} E.A.`,
+  },
+  gruposReglas: {
+    montos: 'Montos',
+    capacidad: 'Capacidad de pago',
+    registro: 'Registro e intentos',
+    costos: 'Costos del crédito',
+  },
+  gruposTasas: {
+    usura: 'Usura y su vigencia',
+    otras: 'Referencias y límites',
   },
   reglas: {
     umbralAsesor: 'Umbral del asesor ($)',
@@ -281,6 +419,9 @@ export const admin = {
     activos: 'Debe quedar al menos un perfil activo.',
   },
   borrador: {
+    revisar: 'Revisar y proponer',
+    pendientes: 'Cambios sin proponer',
+    descartarTodo: 'Descartar los cambios',
     cambios: (cantidad: number) =>
       cantidad === 1 ? 'Tienes 1 cambio sin proponer' : `Tienes ${cantidad} cambios sin proponer`,
     motivo: 'Motivo del cambio',
@@ -299,7 +440,10 @@ export const admin = {
     antes: 'Antes',
     despues: 'Después',
     agregado: 'Perfil agregado',
+    eliminado: 'Perfil eliminado',
+    yaNoEsta: 'Ya no está',
     nada: 'No existía',
+    orden: 'Orden de los perfiles',
   },
   impacto: {
     titulo: 'Simulador de impacto',

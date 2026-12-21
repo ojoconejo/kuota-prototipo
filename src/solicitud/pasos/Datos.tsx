@@ -81,21 +81,23 @@ function SelectorMunicipio({ municipios }: { municipios: Municipio[] }) {
     <div className="grid gap-16 sm:grid-cols-2">
       <Select
         label={t.departamento}
+        buscar
         placeholder={t.elige}
         value={departamento}
         options={departamentos.map(([value, label]) => ({ value, label: titulo(label) }))}
-        onChange={(event) => setDepartamento(event.target.value)}
+        onChange={(valor) => setDepartamento(valor)}
       />
       <Select
         label={t.municipio}
+        buscar
         placeholder={t.elige}
         value={empresa?.municipio ?? ''}
         options={municipios
           .filter((m) => m.cod_dpto === departamento)
           .map((m) => ({ value: m.cod_mpio, label: titulo(m.nom_mpio) }))}
-        onChange={(event) =>
+        onChange={(valor) =>
           useEstado.getState().editar(({ empresa: actual }) => ({
-            empresa: actual && { ...actual, municipio: event.target.value || null },
+            empresa: actual && { ...actual, municipio: valor || null },
           }))
         }
       />
@@ -330,9 +332,7 @@ export function Datos() {
         label={t.destino}
         options={destinos}
         value={respuestas.destino}
-        onChange={(event) =>
-          useEstado.getState().responder({ destino: event.target.value as Destino })
-        }
+        onChange={(valor) => useEstado.getState().responder({ destino: valor as Destino })}
       />
     </Paso>
   )

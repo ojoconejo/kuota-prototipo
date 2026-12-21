@@ -1,39 +1,35 @@
 import { Check } from 'lucide-react'
-import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { Checkbox as AriaCheckbox } from 'react-aria-components'
 
-interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+interface CheckboxProps {
   label: string
+  checked?: boolean
+  onChange?: (checked: boolean) => void
   /** Contenido bajo la etiqueta, fuera de ella: un enlace aquí no marca la casilla. */
   children?: ReactNode
 }
 
-export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
-  { label, children, id: givenId, ...props },
-  ref,
-) {
-  const generatedId = useId()
-  const id = givenId ?? generatedId
+/** Nunca viene marcada: quien la marca es siempre la persona. */
+export function Checkbox({ label, checked, onChange, children }: CheckboxProps) {
   return (
     <div>
-      <label htmlFor={id} className="flex min-h-44 cursor-pointer items-start gap-16 py-10">
-        <span className="relative flex shrink-0">
-          <input
-            ref={ref}
-            id={id}
-            {...props}
-            type="checkbox"
-            className="peer size-24 cursor-pointer appearance-none rounded-checkbox border-[1.5px] border-field bg-pure-white transition-colors duration-120 checked:border-aqua checked:bg-aqua"
-          />
+      <AriaCheckbox
+        {...(checked !== undefined && { isSelected: checked })}
+        onChange={onChange}
+        className="group flex min-h-44 cursor-pointer items-start gap-16 py-10"
+      >
+        <span className="flex size-24 shrink-0 items-center justify-center rounded-checkbox border-[1.5px] border-field bg-pure-white transition-[background-color,border-color,scale] duration-200 group-hover:border-kuota-navy group-data-pressed:scale-90 group-data-selected:border-aqua group-data-selected:bg-aqua group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-aqua-deep">
           <Check
             aria-hidden
             size={16}
             strokeWidth={3}
-            className="pointer-events-none absolute inset-4 hidden text-kuota-navy peer-checked:block"
+            className="scale-50 text-kuota-navy opacity-0 transition duration-200 ease-out group-data-selected:scale-100 group-data-selected:opacity-100"
           />
         </span>
         <span>{label}</span>
-      </label>
+      </AriaCheckbox>
       {children && <div className="pl-40">{children}</div>}
     </div>
   )
-})
+}

@@ -1,7 +1,9 @@
 import { Camera, CircleCheck, LoaderCircle, Upload } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { Button as AriaButton, FileTrigger } from 'react-aria-components'
 import { textos } from '../../content/es-CO'
 import { Button } from '../../ui/Button'
+import { botonArchivo } from '../../ui/FileField'
 
 const t = textos.solicitud.identidad
 
@@ -82,17 +84,16 @@ export function Captura({ etiqueta, ayuda, camara, estado, onCaptura }: CapturaP
               {t.camara}
             </Button>
           )}
-          <label className="inline-flex min-h-48 cursor-pointer items-center gap-8 rounded-full border-[1.5px] border-kuota-navy px-28 font-semibold transition-colors duration-120 hover:bg-aqua-mist has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-aqua-deep">
-            <Upload aria-hidden size={20} strokeWidth={1.75} />
-            {t.subir}
-            <span className="sr-only">{etiqueta}</span>
-            <input
-              type="file"
-              accept="image/*"
-              className="sr-only"
-              onChange={(event) => event.target.files?.length && onCaptura()}
-            />
-          </label>
+          <FileTrigger
+            acceptedFileTypes={['image/*']}
+            onSelect={(archivos) => archivos?.length && onCaptura()}
+          >
+            <AriaButton className={`${botonArchivo} min-h-48 px-28 text-body`}>
+              <Upload aria-hidden size={20} strokeWidth={1.75} />
+              {t.subir}
+              <span className="sr-only">{etiqueta}</span>
+            </AriaButton>
+          </FileTrigger>
         </div>
       )}
       <p role="status" className="text-body-sm text-warning empty:hidden">

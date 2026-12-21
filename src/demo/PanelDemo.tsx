@@ -89,7 +89,7 @@ function Escenarios() {
           value=""
           disabled={saltando}
           options={pantallas.map(({ ruta }) => ({ value: ruta, label: t.pantallas[ruta] }))}
-          onChange={(event) => event.target.value && void saltar(event.target.value as Ruta)}
+          onChange={(valor) => valor && void saltar(valor as Ruta)}
         />
       </Seccion>
     </>
@@ -155,9 +155,7 @@ function Datos() {
               key={clave}
               label={t.fallosLista[clave]}
               checked={fallos[clave]}
-              onChange={(event) =>
-                cambiar({ fallos: { ...fallos, [clave]: event.target.checked } })
-              }
+              onChange={(marcada) => cambiar({ fallos: { ...fallos, [clave]: marcada } })}
             />
           ))}
         </div>

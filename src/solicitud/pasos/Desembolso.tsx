@@ -116,7 +116,7 @@ export function Desembolso() {
         <div>
           <p className="text-body-sm text-slate">{t.monto}</p>
           <p className="font-display text-heading-lg font-bold">
-            <Money value={oferta.monto} />
+            <Money contar value={oferta.monto} />
           </p>
         </div>
         <dl className="flex flex-col gap-16">

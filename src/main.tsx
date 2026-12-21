@@ -5,6 +5,8 @@ import '@fontsource/inter/latin-700.css'
 import '@fontsource/plus-jakarta-sans/latin-600.css'
 import '@fontsource/plus-jakarta-sans/latin-700.css'
 import '@fontsource/plus-jakarta-sans/latin-800.css'
+// Solo para la palabra destacada del título del héroe.
+import '@fontsource/plus-jakarta-sans/latin-700-italic.css'
 import './index.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

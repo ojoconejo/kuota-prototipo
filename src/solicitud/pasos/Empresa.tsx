@@ -126,7 +126,8 @@ export function Nit() {
           }}
           onBlur={() => numero && revisar()}
         />
-        <div className="w-96">
+        {/* La etiqueta en una sola línea: si se parte, la caja baja y pierde la alineación con el NIT. */}
+        <div className="w-min whitespace-nowrap">
           <Field
             label={s.empresa.digito}
             readOnly
@@ -195,7 +196,7 @@ export function Necesidad() {
         label={s.necesidad.destino}
         options={destinos}
         value={destino}
-        onChange={(event) => responder({ destino: event.target.value as Destino })}
+        onChange={(valor) => responder({ destino: valor as Destino })}
       />
       <div className="flex flex-col gap-8">
         <PillOptions

@@ -85,6 +85,97 @@
   --animate-entrar: entrar 320ms var(--ease-out) backwards;
   --animate-caer: caer 1800ms ease-in both;
   --animate-pulsar: pulsar 1200ms var(--ease-in-out) infinite alternate;
+  /* Entrada del héroe: una sola vez al cargar. */
+  --animate-subir: subir 700ms var(--ease-out) backwards;
+  --animate-acercar: acercar 2400ms var(--ease-out) backwards;
+  /* Barras que se arman y vuelven a armar (análisis y detalles de las tarjetas). */
+  --animate-armar: armar 2400ms var(--ease-in-out) infinite;
+  --animate-recorrer: recorrer 2800ms var(--ease-in-out) infinite;
+  --animate-flotar: flotar 6s var(--ease-in-out) infinite alternate;
+  --animate-girar-lento: girar 18s linear infinite;
+  /* Velo y panel lateral: entran y salen; la salida deja el estado final para que no parpadee. */
+  --animate-patron-subir: patron-subir 90s linear infinite;
+  --animate-letra: letra 520ms var(--ease-out) backwards;
+  --animate-velo-entrar: velo 240ms var(--ease-out) backwards;
+  --animate-velo-salir: velo 200ms ease-in reverse forwards;
+  --animate-panel-entrar: panel 420ms var(--ease-out) backwards;
+  --animate-panel-salir: panel 240ms ease-in reverse forwards;
+  /* El patrón de barras sube 120 px, su propia altura, así que el ciclo no se nota. */
+  @keyframes patron-subir {
+    to {
+      background-position-y: -120px;
+    }
+  }
+  @keyframes letra {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em) rotate(6deg);
+      filter: blur(6px);
+    }
+  }
+  @keyframes velo {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes panel {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes subir {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(6px);
+    }
+  }
+  @keyframes avanzar {
+    from {
+      transform: scaleX(0.04);
+    }
+  }
+  @keyframes acercar {
+    from {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes armar {
+    0% {
+      transform: scaleY(0.15);
+    }
+    35%,
+    80% {
+      transform: scaleY(1);
+    }
+    100% {
+      transform: scaleY(0.15);
+    }
+  }
+  @keyframes recorrer {
+    from {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    to {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+  @keyframes flotar {
+    to {
+      transform: translate3d(4%, -6%, 0) scale(1.08);
+    }
+  }
+  @keyframes girar {
+    to {
+      transform: rotate(1turn);
+    }
+  }
   @keyframes caer {
     to {
       transform: translateY(80vh);
@@ -117,6 +208,83 @@
 :root {
   --overlay-hero: linear-gradient(180deg, rgba(20, 33, 61, 0.35) 0%, rgba(20, 33, 61, 0.75) 100%);
   --scrim-modal: rgba(20, 33, 61, 0.6);
+  /* Velo del héroe: azul noche a la izquierda, donde va el texto; la foto respira a la derecha. */
+  --velo-heroe:
+    linear-gradient(
+      90deg,
+      rgba(20, 33, 61, 0.92) 0%,
+      rgba(20, 33, 61, 0.78) 38%,
+      rgba(20, 33, 61, 0.15) 72%,
+      rgba(20, 33, 61, 0) 100%
+    ),
+    linear-gradient(0deg, rgba(20, 33, 61, 0.85) 0%, rgba(20, 33, 61, 0) 35%);
+  --velo-heroe-movil: linear-gradient(
+    180deg,
+    rgba(20, 33, 61, 0.25) 0%,
+    rgba(20, 33, 61, 0.55) 30%,
+    rgba(20, 33, 61, 0.9) 58%,
+    rgba(20, 33, 61, 0.96) 100%
+  );
+  /* Grano fino: da materia a los fondos planos sin dibujar nada. */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Fondos de la marca. Degradados solo entre tokens, nunca colores nuevos. */
+@utility fondo-amanecer {
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(47, 196, 182, 0.16) 0%, transparent 60%),
+    radial-gradient(50% 60% at 0% 100%, rgba(255, 183, 4, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, var(--color-aqua-mist) 0%, var(--color-mist-white) 100%);
+}
+@utility fondo-noche {
+  background:
+    radial-gradient(55% 70% at 85% 15%, rgba(47, 196, 182, 0.28) 0%, transparent 65%),
+    radial-gradient(45% 60% at 10% 100%, rgba(30, 125, 119, 0.45) 0%, transparent 70%),
+    var(--color-kuota-navy);
+}
+@utility fondo-cierre {
+  background:
+    radial-gradient(70% 120% at 50% 120%, rgba(47, 196, 182, 0.55) 0%, transparent 70%),
+    linear-gradient(
+      160deg,
+      var(--color-kuota-navy) 0%,
+      var(--color-kuota-navy) 45%,
+      var(--color-aqua-deep) 130%
+    );
+}
+/* Fondos de las ilustraciones de las tarjetas: un brillo de color sobre el tinte del token. */
+@utility fondo-pieza-aqua {
+  background:
+    radial-gradient(80% 90% at 0% 0%, rgba(47, 196, 182, 0.38) 0%, transparent 70%),
+    radial-gradient(60% 70% at 100% 100%, rgba(30, 125, 119, 0.18) 0%, transparent 70%),
+    var(--color-aqua-mist);
+}
+@utility fondo-pieza-sol {
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgba(255, 183, 4, 0.32) 0%, transparent 70%),
+    radial-gradient(60% 70% at 0% 100%, rgba(47, 196, 182, 0.16) 0%, transparent 70%),
+    var(--color-warning-bg);
+}
+@utility fondo-pieza-noche {
+  background:
+    radial-gradient(80% 90% at 0% 100%, rgba(20, 33, 61, 0.16) 0%, transparent 70%),
+    radial-gradient(60% 70% at 100% 0%, rgba(47, 196, 182, 0.24) 0%, transparent 70%),
+    var(--color-navy-tint);
+}
+/* Capa de grano encima de un fondo: va en un hijo absoluto y no captura el puntero. */
+@utility grano {
+  background-image: var(--grano);
+  background-size: 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  pointer-events: none;
+}
+/* Las barras del logo como patrón: tres alturas que suben, repetidas. */
+@utility patron-barras {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23f6fffe' fill-opacity='.05'%3E%3Crect x='14' y='66' width='16' height='40' rx='8'/%3E%3Crect x='44' y='42' width='16' height='64' rx='8'/%3E%3Crect x='74' y='14' width='16' height='92' rx='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px;
+  mask-image: radial-gradient(70% 70% at 70% 40%, #000 0%, transparent 100%);
+  pointer-events: none;
 }
 
 /* Tamaños de móvil de la escala tipográfica (tabla Type Scale). */
@@ -151,6 +319,16 @@
     font-family: var(--font-display);
     font-weight: 700;
     text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-aqua);
+    color: var(--color-kuota-navy);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-aqua-deep);
   }
 
   :focus-visible {

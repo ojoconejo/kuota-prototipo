@@ -805,12 +805,12 @@ export function Landing() {
       <Barra onCupo={abrirCupo} onAsesor={abrirAsesor} />
       <main>
         <Heroe onCupo={abrirCupo} />
-        <Confianza />
-        <Empatia />
-        <ComoFunciona />
         <Seccion id="simulador" titulo={t.simulador.titulo} fondo="fondo-amanecer">
           <Simulador />
         </Seccion>
+        <Confianza />
+        <Empatia />
+        <ComoFunciona />
         <Beneficios />
         <Seguridad />
         <Requisitos onAsesor={abrirAsesor} />

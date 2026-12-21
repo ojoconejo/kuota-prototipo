@@ -79,7 +79,7 @@ export const landing = {
         tiempo: 'Hasta 24 horas hábiles',
       },
     ],
-    nota: 'Puedes guardar y seguir después, o pedir que un asesor te acompañe.',
+    nota: 'Puedes guardar y continuar después, o pedir que un asesor te acompañe.',
   },
   simulador: {
     titulo: 'Haz cuentas antes de decidir',
@@ -115,11 +115,11 @@ export const landing = {
     tarjetas: [
       {
         titulo: 'Respuesta en minutos',
-        texto: 'Tu cupo estimado aparece al terminar el formulario.',
+        texto: 'Tu cupo estimado aparece al finalizar el formulario.',
       },
       {
         titulo: 'Pagas según tus cobros',
-        texto: 'Eliges el día de pago que calza con lo que te pagan tus clientes.',
+        texto: 'Eliges el día de pago que se ajusta cuando te pagan tus clientes.',
       },
       {
         titulo: 'Costo claro desde el inicio',
@@ -171,7 +171,7 @@ export const landing = {
         ciudad: 'Itagüí',
       },
       {
-        texto: 'Me brindaron asesoría para organizar mi empresa y regresar a solicitarlo.',
+        texto: 'Me brindaron asesoría para organizar mi empresa y retomarlo cuando quiera.',
         nombre: 'Paola',
         cargo: 'Dueña de una cafetería',
         ciudad: 'Cali',

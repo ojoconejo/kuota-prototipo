@@ -60,6 +60,7 @@ Son supuestos de diseño, no política de riesgo validada. Se editan en el admin
 - **Administrador por secciones.** Un inicio con un botón grande por sección, que dice cómo está hoy (perfiles activos, usura y vigencia, umbral del asesor, versión vigente). Los perfiles son un CRUD: lista con orden, estado y acciones (editar, duplicar, activar o desactivar, eliminar, subir y bajar) y un formulario para crear o editar.
 - **Copia de trabajo.** Lo que se cambia en cualquier sección se junta en una edición que se guarda en el navegador. Una barra abajo cuenta los cambios y abre la revisión con el motivo para proponerlos. La doble aprobación no cambia: nada llega al motor hasta que un Aprobador publique lo que propuso otra persona. Borrar un perfil o cambiar el orden también aparece en la lista de cambios, porque el motor toma el primer perfil que se cumpla.
 - **Sin el aviso fijo del administrador,** a pedido del cliente. Las pautas lo pedían (sección 7): «Los valores predeterminados son supuestos de diseño…». Los valores siguen siendo supuestos y ninguna regla usa atributos protegidos.
+- **Una sombra, solo en los indicadores del asesor,** a pedido del cliente, porque se confundían con el fondo. Es el token `shadow-indicador`, en azul noche y muy suave. El resto del diseño sigue plano, como pide `design.md`.
 
 ## Flujo de solicitud
 

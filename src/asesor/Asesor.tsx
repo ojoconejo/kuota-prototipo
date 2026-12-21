@@ -89,7 +89,7 @@ function Indicadores({
                 type="button"
                 aria-pressed={elegido}
                 onClick={() => onElegir(elegido ? '' : estado)}
-                className={`group flex h-full w-full cursor-pointer flex-col gap-12 rounded-2xl border p-16 text-left transition-[background-color,border-color,scale] duration-150 active:scale-98 ${
+                className={`group flex h-full w-full cursor-pointer flex-col gap-12 rounded-2xl border p-16 text-left shadow-indicador transition-[background-color,border-color,scale] duration-150 active:scale-98 ${
                   elegido
                     ? 'border-kuota-navy bg-kuota-navy text-mist-white'
                     : 'border-pebble bg-pure-white hover:border-kuota-navy'

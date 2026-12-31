@@ -37,25 +37,6 @@ Cualquier otro NIT válido también funciona: el RUES se consulta en datos abier
 
 **Importante:** la usura precargada vence el 31 de diciembre de 2026. Desde el 1 de enero no salen ofertas hasta cargar la nueva en el administrador: se propone como Analista de riesgo y se publica como Aprobador.
 
-## Correr en tu equipo
-
-Requiere Node 22.
-
-```bash
-npm install
-npm run dev
-```
-
-| Comando | Qué hace |
-| --- | --- |
-| `npm run lint` | Revisa el código |
-| `npm test` | Pruebas del motor, los servicios y los componentes |
-| `npm run test:e2e` | Recorridos en el navegador, en móvil y escritorio. Usa Google Chrome |
-| `npm run build` | Compila en `dist/` |
-
-Variables opcionales: `VITE_DATA_MODE` (`hybrid` o `mock`) y `VITE_SOCRATA_TOKEN`, para subir el límite de consultas a datos.gov.co.
-
-Cada cambio en `main` se prueba y se publica solo en GitHub Pages. Las decisiones y los supuestos están en [DECISIONES.md](DECISIONES.md).
 
 ## Créditos
 
